@@ -87,7 +87,7 @@ export function SiteHeader({ active = 'Cursos', compact = false }: { active?: st
 
   return (
     <header className="sticky top-0 z-50 px-3 pt-3 md:px-6">
-      <div className="glass-panel-strong liquid-highlight mx-auto flex h-[64px] max-w-[1280px] items-center justify-between gap-4 rounded-[22px] px-4 md:px-6">
+      <div className="glass-panel-strong glass-interactive liquid-highlight mx-auto flex h-[64px] max-w-[1280px] items-center justify-between gap-4 rounded-[22px] px-4 md:px-6">
         <Link href="/" className="flex shrink-0 items-center">
           <BrandLogo height={36} priority />
         </Link>
@@ -97,7 +97,7 @@ export function SiteHeader({ active = 'Cursos', compact = false }: { active?: st
               <Link
                 key={l.href}
                 href={l.href}
-                className={clsx('relative py-2 transition-colors hover:text-[var(--accent)]', resolved === l.label && 'text-[var(--accent)] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-[var(--accent)]')}
+                className={clsx('relative rounded-full px-3 py-2 transition-all duration-300 hover:-translate-y-1 hover:bg-white/45 hover:text-[var(--accent)] hover:shadow-[0_10px_30px_rgba(81,71,173,.18)]', resolved === l.label && 'bg-white/40 text-[var(--accent)] shadow-sm after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-[var(--accent)]')}
               >
                 {l.label}
               </Link>
@@ -106,7 +106,7 @@ export function SiteHeader({ active = 'Cursos', compact = false }: { active?: st
               <Link
                 href={panel.href}
                 data-testid="header-panel-link"
-                className={clsx('relative py-2 transition-colors hover:text-[var(--accent)]', pathname.startsWith(panel.href) && 'text-[var(--accent)] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-[var(--accent)]')}
+                className={clsx('relative rounded-full px-3 py-2 transition-all duration-300 hover:-translate-y-1 hover:bg-white/45 hover:text-[var(--accent)] hover:shadow-[0_10px_30px_rgba(81,71,173,.18)]', pathname.startsWith(panel.href) && 'bg-white/40 text-[var(--accent)] shadow-sm after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-[var(--accent)]')}
               >
                 {panel.label}
               </Link>
@@ -214,7 +214,7 @@ export function SiteHeader({ active = 'Cursos', compact = false }: { active?: st
 
 export function SiteFooter() {
   return (
-    <footer className="mx-3 mb-3 mt-14 overflow-hidden rounded-[30px] border border-white/15 bg-[var(--footer)] px-4 py-14 text-[#e5e2ea] shadow-2xl backdrop-blur-2xl md:mx-6 md:px-8">
+    <footer data-reveal className="glass-interactive mx-3 mb-3 mt-14 overflow-hidden rounded-[30px] border border-white/15 bg-[var(--footer)] px-4 py-14 text-[#e5e2ea] shadow-2xl backdrop-blur-2xl md:mx-6 md:px-8">
       <div className="mx-auto grid max-w-[1280px] gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <BrandLogo height={36} invert="always" className="mb-3" data-testid="footer-brand-logo" />
@@ -288,7 +288,7 @@ export function Pill({
 } & React.ButtonHTMLAttributes<HTMLButtonElement> &
   React.AnchorHTMLAttributes<HTMLAnchorElement>) {
   const base = clsx(
-    'relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-[15px] font-semibold shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg disabled:pointer-events-none disabled:opacity-50',
+    'liquid-control relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-[15px] font-semibold shadow-sm transition duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-[0_14px_35px_rgba(81,71,173,.3)] active:translate-y-0 active:scale-[.98] disabled:pointer-events-none disabled:opacity-50',
     variant === 'solid' && 'border border-white/20 bg-ink text-white',
     variant === 'ghost' && 'border border-white/75 bg-white/30 text-ink backdrop-blur-xl',
     variant === 'light' && 'border border-white/80 bg-white/70 text-ink backdrop-blur-xl',
@@ -361,7 +361,7 @@ export function Card({
   className?: string;
 } & React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={clsx('glass-panel liquid-highlight rounded-[22px]', className)} {...rest}>
+    <div className={clsx('glass-panel glass-interactive liquid-highlight rounded-[22px]', className)} {...rest}>
       {children}
     </div>
   );

@@ -74,7 +74,7 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader active="Cursos" />
-      <section className="px-4 pb-8 pt-12 md:px-8 md:pt-16">
+      <section data-reveal className="px-4 pb-8 pt-12 md:px-8 md:pt-16">
         <div className="mx-auto grid max-w-[1280px] items-end gap-8 md:grid-cols-2">
           <div>
             <p className="mb-5 inline-block rounded-full bg-[#efece6] px-2.5 py-1 text-xs font-semibold">
@@ -128,7 +128,7 @@ export default function HomePage() {
         </div>
       )}
 
-      <section id="catalogo" className="px-4 py-12 md:px-8">
+      <section id="catalogo" data-reveal className="px-4 py-12 md:px-8">
         <div className="mx-auto max-w-[1280px]">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <SectionTitle>

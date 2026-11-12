@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { AuthProvider } from '@/lib/auth';
+import { VisualEffects } from '@/components/VisualEffects';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es-CL" suppressHydrationWarning>
       <body>
+        <VisualEffects />
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

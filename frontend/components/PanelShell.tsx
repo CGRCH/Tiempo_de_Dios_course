@@ -21,7 +21,7 @@ export function PanelShell({
     <>
       <SiteHeader />
       <div className="mx-auto grid max-w-[1280px] gap-8 px-4 py-8 md:grid-cols-[240px_1fr] md:px-8">
-        <aside className="glass-panel-strong h-fit rounded-[24px] p-4 md:sticky md:top-24">
+        <aside data-reveal className="glass-panel-strong glass-interactive h-fit rounded-[24px] p-4 md:sticky md:top-24">
           <Tag className="mb-4">{roleTag}</Tag>
           <nav className="flex flex-col gap-1">
             {nav.map((item) => (
@@ -38,7 +38,7 @@ export function PanelShell({
             ))}
           </nav>
         </aside>
-        <main>{children}</main>
+        <main data-reveal>{children}</main>
       </div>
       <SiteFooter />
     </>
