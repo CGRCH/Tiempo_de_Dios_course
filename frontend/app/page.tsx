@@ -74,7 +74,7 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader active="Cursos" />
-      <section className="px-4 pb-8 pt-10 md:px-8">
+      <section className="px-4 pb-8 pt-12 md:px-8 md:pt-16">
         <div className="mx-auto grid max-w-[1280px] items-end gap-8 md:grid-cols-2">
           <div>
             <p className="mb-5 inline-block rounded-full bg-[#efece6] px-2.5 py-1 text-xs font-semibold">
@@ -95,7 +95,7 @@ export default function HomePage() {
             </div>
           </div>
           <div
-            className="h-[280px] rounded-3xl md:h-[380px]"
+            className="glass-panel liquid-highlight h-[280px] rounded-[30px] border-[3px] border-white/65 shadow-2xl md:h-[380px]"
             style={{
               backgroundImage: 'url(/img/inicio.png), linear-gradient(135deg,#cfc8bb,#6b645c)',
               backgroundSize: 'cover',
@@ -160,8 +160,8 @@ export default function HomePage() {
                 onClick={() => setActiveFilter(f)}
                 className={`rounded-full px-4 py-2 text-sm font-semibold ${
                   activeFilter === f
-                    ? 'bg-ink text-white'
-                    : 'border-[1.5px] border-ink bg-transparent'
+                    ? 'bg-[var(--accent)] text-white shadow-lg'
+                    : 'border border-white/80 bg-white/30 backdrop-blur-xl hover:bg-white/55'
                 }`}
                 data-testid={`filter-${f}`}
               >

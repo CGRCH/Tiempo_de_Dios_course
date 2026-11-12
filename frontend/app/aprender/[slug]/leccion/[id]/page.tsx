@@ -144,11 +144,13 @@ export default function LessonPlayerPage() {
       )}
       <div className="mx-auto grid max-w-[1440px] gap-4 px-0 md:grid-cols-[1fr_380px] md:gap-7 md:p-6">
         <div>
-          <VideoPlayer
-            src={lesson?.hls_url}
-            poster="/img/reproductor.png"
-            onTimeUpdate={setCurrentTime}
-          />
+          <div className="overflow-hidden rounded-[24px] border border-white/30 bg-[#071624] shadow-[0_28px_70px_rgba(8,27,43,.3)] md:ring-1 md:ring-[#91c7e5]/25">
+            <VideoPlayer
+              src={lesson?.hls_url}
+              poster="/img/reproductor.png"
+              onTimeUpdate={setCurrentTime}
+            />
+          </div>
           <div className="px-4 md:px-0">
             <div className="my-6 flex flex-wrap items-center justify-between gap-4">
               <div>
@@ -235,8 +237,8 @@ export default function LessonPlayerPage() {
                   <Link
                     key={l.id}
                     href={`/aprender/${slug}/leccion/${l.id}`}
-                    className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm ${
-                      active ? 'bg-ink text-white' : ''
+                    className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition ${
+                      active ? 'bg-ink text-white shadow-lg ring-1 ring-[var(--accent-soft)]' : 'hover:bg-white/35'
                     }`}
                   >
                     <span

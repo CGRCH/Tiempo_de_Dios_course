@@ -42,10 +42,13 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="relative h-6 w-11 rounded-full bg-ink dark:bg-white"
+      className="relative h-7 w-12 rounded-full border border-white/60 bg-ink shadow-inner transition-colors dark:bg-white/90"
       aria-label="Cambiar tema"
     >
-      <span className="absolute right-0.5 top-0.5 h-5 w-5 rounded-full bg-white dark:bg-ink" />
+      <span className={clsx(
+        'absolute top-0.5 h-5.5 w-5.5 rounded-full bg-white shadow-md transition-transform dark:bg-[#14283a]',
+        dark ? 'translate-x-[22px]' : 'translate-x-0.5',
+      )} />
     </button>
   );
 }
@@ -83,8 +86,8 @@ export function SiteHeader({ active = 'Cursos', compact = false }: { active?: st
   const closeMobileNav = () => setMobileNavOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-cream dark:bg-[var(--bg)]">
-      <div className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between gap-4 px-4 md:px-8">
+    <header className="sticky top-0 z-50 px-3 pt-3 md:px-6">
+      <div className="glass-panel-strong liquid-highlight mx-auto flex h-[64px] max-w-[1280px] items-center justify-between gap-4 rounded-[22px] px-4 md:px-6">
         <Link href="/" className="flex shrink-0 items-center">
           <BrandLogo height={36} priority />
         </Link>
@@ -94,7 +97,7 @@ export function SiteHeader({ active = 'Cursos', compact = false }: { active?: st
               <Link
                 key={l.href}
                 href={l.href}
-                className={clsx(resolved === l.label && 'border-b-2 border-ink pb-0.5')}
+                className={clsx('relative py-2 transition-colors hover:text-[var(--accent)]', resolved === l.label && 'text-[var(--accent)] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-[var(--accent)]')}
               >
                 {l.label}
               </Link>
@@ -103,7 +106,7 @@ export function SiteHeader({ active = 'Cursos', compact = false }: { active?: st
               <Link
                 href={panel.href}
                 data-testid="header-panel-link"
-                className={clsx(pathname.startsWith(panel.href) && 'border-b-2 border-ink pb-0.5')}
+                className={clsx('relative py-2 transition-colors hover:text-[var(--accent)]', pathname.startsWith(panel.href) && 'text-[var(--accent)] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-[var(--accent)]')}
               >
                 {panel.label}
               </Link>
@@ -114,7 +117,7 @@ export function SiteHeader({ active = 'Cursos', compact = false }: { active?: st
           {!compact && (
             <button
               type="button"
-              className="rounded-lg border border-[var(--border)] px-3 py-2 text-sm font-semibold md:hidden"
+              className="rounded-xl border border-white/70 bg-white/35 px-3 py-2 text-sm font-semibold shadow-sm md:hidden"
               data-testid="mobile-menu-button"
               aria-expanded={mobileNavOpen}
               aria-controls={mobileNavId}
@@ -131,7 +134,7 @@ export function SiteHeader({ active = 'Cursos', compact = false }: { active?: st
           {user && (
             <Link
               href="/mis-cursos"
-              className="hidden items-center rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white sm:inline-flex md:px-6 md:py-3 md:text-[15px]"
+              className="hidden items-center rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 sm:inline-flex md:px-6 md:py-3 md:text-[15px]"
             >
               Mi aprendizaje
             </Link>
@@ -142,7 +145,7 @@ export function SiteHeader({ active = 'Cursos', compact = false }: { active?: st
         <>
           <button
             type="button"
-            className="fixed inset-0 top-[76px] z-40 bg-black/45 md:hidden"
+            className="fixed inset-0 top-[76px] z-40 bg-black/35 backdrop-blur-sm md:hidden"
             aria-label="Cerrar menú"
             data-testid="mobile-nav-backdrop"
             onClick={closeMobileNav}
@@ -151,7 +154,7 @@ export function SiteHeader({ active = 'Cursos', compact = false }: { active?: st
             id={mobileNavId}
             data-testid="mobile-nav"
             aria-label="Navegación principal"
-            className="relative z-50 border-t border-[var(--border)] bg-cream px-4 py-4 shadow-lg dark:bg-[var(--bg)] md:hidden"
+            className="glass-panel-strong relative z-50 mx-1 mt-2 rounded-2xl px-4 py-4 md:hidden"
           >
             <ul className="space-y-3 text-[15px] font-medium">
               {links.map((l) => (
@@ -211,7 +214,7 @@ export function SiteHeader({ active = 'Cursos', compact = false }: { active?: st
 
 export function SiteFooter() {
   return (
-    <footer className="mt-10 bg-[var(--footer)] px-4 py-16 text-[#d8d5cf] md:px-8">
+    <footer className="mx-3 mb-3 mt-14 overflow-hidden rounded-[30px] border border-white/15 bg-[var(--footer)] px-4 py-14 text-[#e5e2ea] shadow-2xl backdrop-blur-2xl md:mx-6 md:px-8">
       <div className="mx-auto grid max-w-[1280px] gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <BrandLogo height={36} invert="always" className="mb-3" data-testid="footer-brand-logo" />
@@ -285,10 +288,10 @@ export function Pill({
 } & React.ButtonHTMLAttributes<HTMLButtonElement> &
   React.AnchorHTMLAttributes<HTMLAnchorElement>) {
   const base = clsx(
-    'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition',
-    variant === 'solid' && 'bg-ink text-white',
-    variant === 'ghost' && 'border-[1.5px] border-ink bg-transparent',
-    variant === 'light' && 'bg-white text-ink',
+    'relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-[15px] font-semibold shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg disabled:pointer-events-none disabled:opacity-50',
+    variant === 'solid' && 'border border-white/20 bg-ink text-white',
+    variant === 'ghost' && 'border border-white/75 bg-white/30 text-ink backdrop-blur-xl',
+    variant === 'light' && 'border border-white/80 bg-white/70 text-ink backdrop-blur-xl',
     className,
   );
   if (href) return <Link href={href} className={base} {...rest}>{children}</Link>;
@@ -320,8 +323,8 @@ export function ProgressBar({
   ...rest
 }: { value: number } & ComponentPropsWithoutRef<'div'>) {
   return (
-    <div className="h-1.5 overflow-hidden rounded-full bg-[var(--border)]" {...rest}>
-      <div className="h-full bg-ink" style={{ width: `${Math.min(100, value)}%` }} />
+    <div className="h-1.5 overflow-hidden rounded-full bg-black/10 dark:bg-white/15" {...rest}>
+      <div className="h-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[#6ad6a1] shadow-[0_0_12px_rgba(118,107,209,.45)]" style={{ width: `${Math.min(100, value)}%` }} />
     </div>
   );
 }
@@ -358,7 +361,7 @@ export function Card({
   className?: string;
 } & React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={clsx('rounded-[18px] bg-[var(--card)] shadow-card', className)} {...rest}>
+    <div className={clsx('glass-panel liquid-highlight rounded-[22px]', className)} {...rest}>
       {children}
     </div>
   );

@@ -21,7 +21,7 @@ export function PanelShell({
     <>
       <SiteHeader />
       <div className="mx-auto grid max-w-[1280px] gap-8 px-4 py-8 md:grid-cols-[240px_1fr] md:px-8">
-        <aside>
+        <aside className="glass-panel-strong h-fit rounded-[24px] p-4 md:sticky md:top-24">
           <Tag className="mb-4">{roleTag}</Tag>
           <nav className="flex flex-col gap-1">
             {nav.map((item) => (
@@ -29,8 +29,8 @@ export function PanelShell({
                 key={item.href}
                 href={item.href}
                 className={clsx(
-                  'rounded-[10px] px-3.5 py-2.5 font-medium',
-                  (active === item.label || pathname === item.href) && 'bg-ink text-white',
+                  'rounded-[14px] px-3.5 py-2.5 font-medium transition hover:bg-white/40',
+                  (active === item.label || pathname === item.href) && 'bg-ink text-white shadow-lg',
                 )}
               >
                 {item.label}

@@ -8,7 +8,7 @@ export function CourseCard({ course }: { course: Course }) {
   const free = course.is_free || course.price_clp === 0;
   return (
     <Link href={`/cursos/${course.slug}`} className="block">
-      <Card className="overflow-hidden transition hover:shadow-md">
+      <Card className="glass-lift overflow-hidden">
         <CourseCover course={course} className="h-[110px] w-full object-cover md:h-[170px]" />
         <div className="p-3 md:p-[18px]">
           <Tag>{course.duration_label}</Tag>
